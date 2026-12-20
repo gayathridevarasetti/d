@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Core Surface Tokens ---- */
+  --color-void: #060911;
+  --color-canvas: #090d18;
+  --color-sidebar: #0c111e;
+  --color-surface: #111728;
+  --color-surface-elevated: #161f35;
+  --color-surface-overlay: #1c2640;
+
+  /* ---- Border Tokens ---- */
+  --color-border-subtle: rgba(148, 163, 184, 0.09);
+  --color-border-default: rgba(148, 163, 184, 0.16);
+  --color-border-strong: rgba(148, 163, 184, 0.28);
+
+  /* ---- Brand & Accent Tokens ---- */
+  --color-accent-primary: #7c6cf6;
+  --color-accent-primary-hover: #8f82fa;
+  --color-accent-primary-soft: rgba(124, 108, 246, 0.14);
+
+  --color-accent-secondary: #22d3ee;
+  --color-accent-secondary-hover: #38e0fa;
+  --color-accent-secondary-soft: rgba(34, 211, 238, 0.12);
+
+  --color-accent-coral: #f87171;
+  --color-accent-coral-soft: rgba(248, 113, 113, 0.13);
+
+  --color-accent-amber: #f5b74c;
+  --color-accent-amber-soft: rgba(245, 183, 76, 0.13);
+
+  --color-accent-mint: #34d399;
+  --color-accent-mint-soft: rgba(52, 211, 153, 0.12);
+
+  /* ---- Typography Tokens ---- */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #9aa7be;
+  --color-text-tertiary: #66758f;
+  --color-text-disabled: #475569;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Radius Tokens ---- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* ---- Restrained Shadows ---- */
+  --shadow-card: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.75);
+  --shadow-elevated: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 16px 38px -18px rgba(0, 0, 0, 0.85);
+  --shadow-focus-primary: 0 0 0 3px rgba(124, 108, 246, 0.28);
+  --shadow-glow-primary: 0 0 28px -8px rgba(124, 108, 246, 0.35);
+  --shadow-glow-secondary: 0 0 24px -8px rgba(34, 211, 238, 0.28);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(ellipse 68% 44% at 14% -6%, rgba(124, 108, 246, 0.09), transparent 70%),
+      radial-gradient(ellipse 52% 38% at 92% 4%, rgba(34, 211, 238, 0.055), transparent 72%);
+    background-attachment: fixed;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Accessible consistent focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Refined scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.34);
+  }
+}
+
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .surface-hairline {
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .shimmer-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(148, 163, 184, 0.075);
+  }
+
+  .shimmer-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(241, 245, 249, 0.06) 50%,
+      transparent 100%
+    );
+    animation: stquest-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes stquest-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-skeleton::after {
+    animation: none;
+  }
+}
