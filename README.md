@@ -1,52 +1,150 @@
-# st. QUEST — Step 1: Frontend Foundation & Design System
+# st. QUEST
 
-**Tagline:** Learn together. Solve differently. Grow every day.  
-**Challenge:** CHALLENGE 05 — *st. QUEST — Make Learning, Quizzes and Rewards Part of Everyday Student Life*
+**Learn together. Solve differently. Grow every day.**
 
-## Step 1 Scope
+A gamified, community-driven student learning platform that makes learning, quizzes, collaboration, and rewards part of everyday student life.
 
-This repository currently contains **Step 1 only**:
-- Vite + React + TypeScript + Tailwind CSS v4 frontend architecture
-- Dark, futuristic, restrained visual design system tokens (`src/index.css`)
-- Modular reusable UI component library (`src/components/ui/`)
-- Responsive application shell with collapsible desktop sidebar, mobile slide-over drawer, and quick-jump top bar (`src/components/layout/`)
-- Routing foundation wired for all 10 future sections (`src/config/navigation.ts`)
-- Interactive Design System Preview page (`src/pages/DesignSystemPreviewPage.tsx`)
+## Features
 
-No backend integrations, authentication, quizzes, leaderboards, or fake user data are included. Sample XP, streak, and badge values in the preview page are explicitly illustrative UI tokens.
+- **Discover:** Personalized learning feed, trending doubts, and progress overview.
+- **Learning Arena:** Subject-wise learning paths, topic levels, quizzes, explanations, and XP.
+- **Ask & Explore:** Ask questions, share explanations, and learn through peer discussions.
+- **Daily Quests:** Complete daily and weekly learning challenges.
+- **Study Squads:** Create or join study groups, set goals, and collaborate.
+- **Compete:** Compare progress through leaderboards.
+- **Rewards & Avatars:** Earn XP and unlock profile customizations.
+- **Skill Passport:** Track learning progress and achievements.
+- **Entertainment Unlock:** Unlock entertainment access after active learning time.
 
-## Folder Structure
+## Tech Stack
+
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+**Backend**
+- Node.js
+- Express
+- TypeScript
+- MySQL 8
+- JWT authentication with HTTP-only cookies
+- bcrypt password hashing
+- Zod validation
+
+## Project Structure
 
 ```text
 st-quest/
-├── index.html
-├── public/favicon.svg
-└── src/
-    ├── index.css                  # Design tokens (@theme), typography, utilities
-    ├── main.tsx
-    ├── App.tsx                    # Router & MotionConfig setup
-    ├── types/navigation.ts
-    ├── config/navigation.ts       # 10 planned sections & metadata
-    ├── lib/utils.ts               # cn(), formatNumber(), clampPercent()
-    ├── components/
-    │   ├── ui/                    # Reusable design-system primitives
-    │   └── layout/                # AppShell, Sidebar, TopBar
-    └── pages/
-        ├── DesignSystemPreviewPage.tsx
-        └── SectionPlaceholderPage.tsx
+├── backend/
+│   ├── database/
+│   │   ├── schema.sql
+│   │   ├── seed.sql
+│   │   └── curriculum/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
+│   └── tests/
+├── public/
+├── src/
+│   ├── components/
+│   ├── config/
+│   ├── context/
+│   ├── data/
+│   ├── lib/
+│   ├── pages/
+│   └── types/
+├── package.json
+└── README.md
 ```
 
-## Run Locally
+## Prerequisites
+
+- Node.js
+- MySQL 8
+- npm
+
+## Setup
+
+### 1. Clone the repository
 
 ```bash
-cd "C:\Users\HP\Desktop\st-quest"
+git clone https://github.com/gayathridevarasetti/d.git
+cd d
+```
+
+### 2. Install frontend dependencies
+
+```bash
 npm install
+```
+
+### 3. Configure the backend
+
+```bash
+cd backend
+npm install
+```
+
+Create `backend/.env` using `backend/.env.example` as a reference. Configure your local MySQL credentials and the required application secrets.
+
+### 4. Create and seed the database
+
+Create a MySQL database named `st_quest`, then import:
+
+- `backend/database/schema.sql`
+- `backend/database/seed.sql`
+
+Follow any additional instructions in `backend/README.md`.
+
+### 5. Start the backend
+
+```bash
+cd backend
 npm run dev
 ```
 
-## Production Build
+### 6. Start the frontend
+
+Open another terminal:
+
+```bash
+cd st-quest
+npm run dev
+```
+
+Open the local Vite URL displayed in your terminal, usually `http://localhost:5173`.
+
+## Testing and Build
+
+Frontend:
 
 ```bash
 npm run build
-npm run preview
 ```
+
+Backend:
+
+```bash
+cd backend
+npm run build
+npm test
+```
+
+## Security
+
+- Environment files and secrets must never be committed.
+- Authentication uses HTTP-only cookies.
+- Passwords are hashed before storage.
+- Server-side validation and authorization protect API operations.
+
+## Project
+
+**st. QUEST — CHALLENGE 05**
+
+Making everyday learning more engaging through gamification, collaboration, and rewards.
